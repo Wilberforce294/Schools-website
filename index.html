@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sign in to your EduBright school community.">
+  <title>Sign in | EduBright Schools</title>
+  <script>if (localStorage.getItem("edubright-demo-theme") === "dark" || (!localStorage.getItem("edubright-demo-theme") && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.dataset.theme = "dark";</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="auth-body">
+  <main class="auth-layout">
+    <section class="auth-story">
+      <a class="brand brand-light" href="index.html">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span><strong>EduBright</strong><small>SCHOOLS</small></span>
+      </a>
+      <div class="auth-story-copy">
+        <span class="story-kicker">ONE COMMUNITY. EVERY BRIGHT FUTURE.</span>
+        <h1>Your school,<br>all in one place.</h1>
+        <p>Stay close to your school community, find learning resources, and celebrate every step forward.</p>
+        <div class="headteacher-card">
+          <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=240&q=85" alt="Portrait of an EduBright headteacher">
+          <div><span>HERE FOR YOUR SCHOOL</span><strong>Your headteacher</strong><small>School updates, support & guidance</small></div>
+          <span class="headteacher-check" aria-hidden="true">✓</span>
+        </div>
+      </div>
+      <div class="auth-story-footer">Learning together, wherever you are.</div>
+    </section>
+
+    <section class="auth-panel" aria-labelledby="auth-heading">
+      <div class="auth-mobile-brand">
+        <span class="brand-mark" aria-hidden="true">E</span><strong>EduBright</strong>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-toolbar"><div class="prototype-note"><strong>Prototype mode</strong><span>Accounts are saved in this browser only.</span></div><button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="theme-icon-dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 15.5A8.5 8.5 0 0 1 8.5 3.5 8.5 8.5 0 1 0 20.5 15.5Z"/></svg><svg class="theme-icon-light" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg></button></div>
+        <div class="auth-tabs" role="tablist" aria-label="Account access">
+          <button type="button" class="auth-tab active" id="signin-tab" role="tab" aria-selected="true" aria-controls="signin-panel">Sign in</button>
+          <button type="button" class="auth-tab" id="signup-tab" role="tab" aria-selected="false" aria-controls="signup-panel">Create account</button>
+        </div>
+        <section id="signin-panel" role="tabpanel" aria-labelledby="signin-tab">
+          <p class="form-eyebrow">WELCOME BACK</p>
+          <h2 id="auth-heading">Sign in to your school</h2>
+          <p class="form-intro">Use the email and password for your EduBright account.</p>
+          <form id="signin-form">
+            <label for="signin-email">Email address</label>
+            <input id="signin-email" name="email" type="email" autocomplete="username" placeholder="you@school.edu" required>
+            <label for="signin-password">Password</label>
+            <input id="signin-password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <div class="form-message" id="signin-message" role="status" aria-live="polite"></div>
+            <button class="app-button primary full-width" type="submit">Sign in <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-switch">New to EduBright? <button type="button" data-show-signup>Create an account</button></p>
+        </section>
+        <section id="signup-panel" role="tabpanel" aria-labelledby="signup-tab" hidden>
+          <p class="form-eyebrow">GET STARTED</p>
+          <h2>Create your account</h2>
+          <p class="form-intro">Your free 3-month trial starts the first time you sign in.</p>
+          <form id="signup-form">
+            <label for="signup-name">Your full name</label>
+            <input id="signup-name" name="name" autocomplete="name" placeholder="Full name" required>
+            <label for="signup-email">Email address</label>
+            <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="you@school.edu" required>
+            <div class="form-row">
+              <div><label for="signup-role">Your role</label><select id="signup-role" name="role" required>
+                <option value="student">Student</option><option value="teacher">Teacher</option><option value="parent">Parent / guardian</option><option value="school-admin">School admin / headteacher</option><option value="developer">Platform developer (prototype)</option>
+              </select></div>
+              <div><label for="signup-school">Your school</label><select id="signup-school" name="schoolId" required></select></div>
+            </div>
+            <label for="signup-password">Create a password</label>
+            <input id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+            <div class="form-message" id="signup-message" role="status" aria-live="polite"></div>
+            <button class="app-button primary full-width" type="submit">Create account <span aria-hidden="true">→</span></button>
+          </form>
+          <p class="form-switch">Already have an account? <button type="button" data-show-signin>Sign in</button></p>
+          <p class="form-footnote">For this prototype, role selection is not verified. Production roles must be assigned by a trusted school administrator.</p>
+        </section>
+      </div>
+      <p class="auth-legal">By continuing, you agree to your school’s acceptable use and privacy policies.</p>
+    </section>
+  </main>
+  <script src="theme.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>
